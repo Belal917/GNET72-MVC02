@@ -7,11 +7,11 @@ namespace GymManagmentSystem.Configurations
   {
     public void Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<Plans> builder)
     {
-      //builder.Property(x => x.CreatedAt).HasDefaultValueSql("GETDATE()");
-      //builder.ToTable(x =>
-      //{
-       // x.HasCheckConstraint("Plans_DurationDayCheck", "DurationDays BETWEEN 1 AND 365");
-      //});
+      builder.Property(x => x.CreatedAt).HasDefaultValueSql("GETDATE()");
+      builder.ToTable(x =>
+      {
+        x.HasCheckConstraint("Plans_DurationDayCheck", "DurationDays BETWEEN 1 AND 365");
+      });
     }
   }
 }
